@@ -17,21 +17,22 @@ Report format is TBD — the user will specify it later.
 
 ## Environment setup
 
-Create a dedicated conda environment:
+Restore the environment from `environment.yml`:
 
 ```zsh
 conda_init_arm                        # from ~/.zshrc — initializes miniforge3
-conda create -n retina python=3.11
+conda env create -f environment.yml
 conda activate retina
-pip install -r requirements.txt
 ```
 
 Run the app:
 
 ```zsh
 conda activate retina
-python app/main.py
+KMP_DUPLICATE_LIB_OK=TRUE python app/main.py
 ```
+
+`KMP_DUPLICATE_LIB_OK=TRUE` is required because conda-forge (napari/pyqt) and pip (PyTorch) each ship their own OpenMP runtime, causing a conflict on startup. Set it in the shell or prefix all `python` invocations with it.
 
 ## Project structure
 
